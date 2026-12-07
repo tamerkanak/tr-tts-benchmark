@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turkish TTS benchmark: eight open models, one protocol</title>
+  <meta name="description" content="Listen to eight open-source Turkish text-to-speech models on the same sentences and compare their accuracy, naturalness, speed and size.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+  <a class="skip" href="#listen">Skip to the samples</a>
+  <header class="top">
+    <a class="brand" href="#">Turkish TTS benchmark</a>
+    <nav aria-label="Sections">
+      <a href="#listen">Listen</a>
+      <a href="#results">Results</a>
+      <a href="#method">Method</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">Eight open Turkish TTS models, measured the same way</h1>
+      <p class="lede" id="lede">Every model ran on the same NVIDIA T4 with the same sentences, text normalizer and scoring.</p>
+    </section>
+
+    <section class="norm" aria-labelledby="norm-title">
+      <h2 id="norm-title">A model can only say what it can read</h2>
+      <p class="sub">Written Turkish is full of digits, symbols and suffixes attached to them. Choose a sentence and a model, then hear the raw text next to the version our normalizer writes out.</p>
+
+      <div class="picker" role="group" aria-label="Sentence" id="norm-sentences"></div>
+
+      <div class="pair">
+        <p class="line"><span class="tag">Written</span><span class="say" id="norm-written"></span></p>
+        <p class="line"><span class="tag">Spoken</span><span class="say spoken" id="norm-spoken"></span></p>
+      </div>
+
+      <div class="picker models" role="group" aria-label="Model" id="norm-models"></div>
+      <div class="takes" id="norm-takes"></div>
+      <p class="aside" id="norm-note" hidden></p>
+    </section>
+
+    <section id="listen" aria-labelledby="listen-title">
+      <h2 id="listen-title">Listen and compare</h2>
+      <p class="sub">Each clip is the take that was scored (seed 20261). Models are listed from lowest to highest word error rate on the everyday sentences. WER counts the words Whisper-large-v3 got wrong after both texts pass through normalizer-tr 0.8.2; UTMOS predicts naturalness on a 1 to 5 scale.</p>
+      <div class="browse">
+        <nav class="sentences" aria-label="Sentences" id="sentence-list"></nav>
+        <div class="detail">
+          <p class="written" id="detail-written"></p>
+          <p class="input" id="detail-input" hidden></p>
+          <div class="takes" id="detail-takes"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" aria-labelledby="results-title">
+      <h2 id="results-title">Results</h2>
+      <p class="sub" id="results-sub"></p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Results table">
+        <table id="results-table"></table>
+      </div>
+      <div class="figures" id="figures"></div>
+    </section>
+
+    <section id="method" aria-labelledby="method-title">
+      <h2 id="method-title">Method</h2>
+      <dl class="method">
+        <dt>Sentences</dt>
+        <dd>Set A is Freya-TR-Eval: 495 everyday sentences (CC-BY-4.0). Set B is TR-Stress, 120 sentences we wrote around numbers with case suffixes, dates and times, currency and units, abbreviations, foreign names, long sentences, and questions or exclamations.</dd>
+        <dt>Input text</dt>
+        <dd>Numbers and symbols are written out with normalizer-tr 0.8.2, with hints for ordinals and clock times and four hand-checked sentences. Set B is also synthesized from the raw written text, so each model's own front end is tested.</dd>
+        <dt>Voices</dt>
+        <dd>Three seeds per sentence. The four voice-cloning models copy one shared clip from the FLEURS Turkish development set (CC-BY-4.0); the others use their built-in or preset voice.</dd>
+        <dt>Accuracy</dt>
+        <dd>Whisper-large-v3 transcribes every clip (greedy decoding, Turkish). WER and CER are computed after the same Turkish normalization on both sides: İ and ı lower-cased correctly, apostrophe suffixes joined, numbers spelled out. Scored at 16 kHz and again at 8 kHz, the telephone band.</dd>
+        <dt>Naturalness</dt>
+        <dd>UTMOS22-strong, an automatic predictor of listener ratings. Real FLEURS recordings are scored the same way as a reference.</dd>
+        <dt>Speed and size</dt>
+        <dd>Real-time factor and time to first audio on a T4 at batch size 1 after five warm-ups; peak GPU memory, parameters and disk size.</dd>
+        <dt>Statistics</dt>
+        <dd>95% bootstrap confidence intervals over sentences, a Friedman test with pairwise Wilcoxon tests (Holm correction), and a Pareto front over WER, UTMOS, speed and size.</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Ulaş Ceylan and Tamer Kanak. MSc course project, Advanced Information Systems, 2026.</p>
+    <p>Set A sentences: Freya-TR-Eval (CC-BY-4.0). Reference voice for the cloning models: FLEURS Turkish (CC-BY-4.0). Each model's weights are under the license listed in the results table.</p>
+  </footer>
+
+  <script src="app.js?v=3" defer></script>
+</body>
+</html>

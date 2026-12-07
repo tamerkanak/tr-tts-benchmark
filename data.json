@@ -1,0 +1,1037 @@
+{
+ "seed": 20261,
+ "models": [
+  {
+   "key": "ema_lightning",
+   "name": "EMA Lightning",
+   "license": "Apache-2.0"
+  },
+  {
+   "key": "supertonic3",
+   "name": "Supertonic 3",
+   "license": "OpenRAIL-M"
+  },
+  {
+   "key": "omnivoice",
+   "name": "OmniVoice",
+   "license": "CC-BY-NC-4.0"
+  },
+  {
+   "key": "zonos3_mini",
+   "name": "ZONOS3-Mini",
+   "license": "Apache-2.0"
+  },
+  {
+   "key": "chatterbox_mtl",
+   "name": "Chatterbox Multilingual",
+   "license": "MIT"
+  },
+  {
+   "key": "voxcpm2",
+   "name": "VoxCPM2",
+   "license": "Apache-2.0"
+  },
+  {
+   "key": "antalia1",
+   "name": "Antalia-1",
+   "license": "OpenRAIL-M"
+  },
+  {
+   "key": "freyatts",
+   "name": "FreyaTTS-small",
+   "license": "Apache-2.0"
+  }
+ ],
+ "items": [
+  {
+   "cond": "norm",
+   "id": "A0000",
+   "set": "A",
+   "category": "decl",
+   "text": "Yemekten sonra bulaşıkları makineye dizme işini bugün ben hallederim.",
+   "spoken": "Yemekten sonra bulaşıkları makineye dizme işini bugün ben hallederim.",
+   "input": "Yemekten sonra bulaşıkları makineye dizme işini bugün ben hallederim.",
+   "takes": {
+    "ema_lightning": {
+     "audio": "audio/ema_lightning/norm_A0000.flac",
+     "transcript": "Yemekten sonra bulaşıkları makineye dizme işini bugün ben hallederim.",
+     "wer": 0.0,
+     "utmos": 3.6085
+    },
+    "supertonic3": {
+     "audio": "audio/supertonic3/norm_A0000.flac",
+     "transcript": "Yemekten sonra bulaşıkları makineye dizme işini bugün ben hallederim.",
+     "wer": 0.0,
+     "utmos": 3.9228
+    },
+    "freyatts": {
+     "audio": "audio/freyatts/norm_A0000.flac",
+     "transcript": "Yemekten sonra bulaşıkları makineye dizmeye bugün ben hallederim.",
+     "wer": 0.22222,
+     "utmos": 3.4326
+    },
+    "antalia1": {
+     "audio": "audio/antalia1/norm_A0000.flac",
+     "transcript": "Yemekten sonra bulaşıkları makineye dizme işini bugün ben ben hallederim.",
+     "wer": 0.11111,
+     "utmos": 3.2111
+    },
+    "chatterbox_mtl": {
+     "audio": "audio/chatterbox_mtl/norm_A0000.flac",
+     "transcript": "Yemekten sonra bulaşıkları makineye dizme işini bugün ben hallederim.",
+     "wer": 0.0,
+     "utmos": 2.9773
+    },
+    "omnivoice": {
+     "audio": "audio/omnivoice/norm_A0000.flac",
+     "transcript": "Yemekten sonra bulaşıkları makineye dizme işini bugün ben hallederim.",
+     "wer": 0.0,
+     "utmos": 3.1838
+    },
+    "zonos3_mini": {
+     "audio": "audio/zonos3_mini/norm_A0000.flac",
+     "transcript": "Yemekten sonra bulaşıkları makineye dizme işini bugün ben hallederim.",
+     "wer": 0.0,
+     "utmos": 3.1017
+    },
+    "voxcpm2": {
+     "audio": "audio/voxcpm2/norm_A0000.flac",
+     "transcript": "Yemekten sonra bulaşıklar makine dizme işini bugün ben hallederim.",
+     "wer": 0.22222,
+     "utmos": 2.8205
+    }
+   }
+  },
+  {
+   "cond": "norm",
+   "id": "A0001",
+   "set": "A",
+   "category": "decl",
+   "text": "Çocuğun kıvırcık saçları ve kocaman kara gözleri vardı.",
+   "spoken": "Çocuğun kıvırcık saçları ve kocaman kara gözleri vardı.",
+   "input": "Çocuğun kıvırcık saçları ve kocaman kara gözleri vardı.",
+   "takes": {
+    "ema_lightning": {
+     "audio": "audio/ema_lightning/norm_A0001.flac",
+     "transcript": "Çocuğun kıvırcık saçları ve kocaman kara gözleri vardı.",
+     "wer": 0.0,
+     "utmos": 3.798
+    },
+    "supertonic3": {
+     "audio": "audio/supertonic3/norm_A0001.flac",
+     "transcript": "Çocuğun kıvırcık saçları ve kocaman kara gözleri vardı.",
+     "wer": 0.0,
+     "utmos": 3.875
+    },
+    "freyatts": {
+     "audio": "audio/freyatts/norm_A0001.flac",
+     "transcript": "Çocuğun kıvırcık saçları ve kocaman kara göl gözleri vardı.",
+     "wer": 0.125,
+     "utmos": 2.769
+    },
+    "antalia1": {
+     "audio": "audio/antalia1/norm_A0001.flac",
+     "transcript": "Çocuğun kıvırcık saçları ve kocaman kara gözleri vardı.",
+     "wer": 0.0,
+     "utmos": 2.6306
+    },
+    "chatterbox_mtl": {
+     "audio": "audio/chatterbox_mtl/norm_A0001.flac",
+     "transcript": "Çocuğun kıvırcık saçları ve kocaman kara gözleri vardı.",
+     "wer": 0.0,
+     "utmos": 3.1335
+    },
+    "omnivoice": {
+     "audio": "audio/omnivoice/norm_A0001.flac",
+     "transcript": "Çocuğun kıvırcık saçları ve kocaman kara gözleri vardı.",
+     "wer": 0.0,
+     "utmos": 2.9571
+    },
+    "zonos3_mini": {
+     "audio": "audio/zonos3_mini/norm_A0001.flac",
+     "transcript": "Çocuğun kıvırcık saçları ve kocaman kara gözleri vardı.",
+     "wer": 0.0,
+     "utmos": 3.1417
+    },
+    "voxcpm2": {
+     "audio": "audio/voxcpm2/norm_A0001.flac",
+     "transcript": "Çocuğun kıvırcık saçları ve kocaman kara gözleri vardı.",
+     "wer": 0.0,
+     "utmos": 3.0074
+    }
+   }
+  },
+  {
+   "cond": "norm",
+   "id": "B001",
+   "set": "B",
+   "category": "numbers",
+   "text": "Toplantıya 23 kişi katıldı ama sadece 7'si sonuna kadar kaldı.",
+   "spoken": "Toplantıya yirmi üç kişi katıldı ama sadece yedisi sonuna kadar kaldı.",
+   "input": "Toplantıya yirmi üç kişi katıldı ama sadece yedisi sonuna kadar kaldı.",
+   "takes": {
+    "ema_lightning": {
+     "audio": "audio/ema_lightning/norm_B001.flac",
+     "transcript": "Toplantıya 23 kişi katıldı ama sadece 7'si sonuna kadar kaldı.",
+     "wer": 0.0,
+     "utmos": 3.5535
+    },
+    "supertonic3": {
+     "audio": "audio/supertonic3/norm_B001.flac",
+     "transcript": "Toplantıya 23 kişi katıldı ama sadece 7'si sonuna kadar kaldı.",
+     "wer": 0.0,
+     "utmos": 3.6704
+    },
+    "freyatts": {
+     "audio": "audio/freyatts/norm_B001.flac",
+     "transcript": "Toplantıya 23 işçi katıldı ama sadece 7'si sonuna kadar kaldı.",
+     "wer": 0.09091,
+     "utmos": 3.2889
+    },
+    "antalia1": {
+     "audio": "audio/antalia1/norm_B001.flac",
+     "transcript": "Toplantıya 23 kişi katıldı ama sadece 7'si son kadar kaldı.",
+     "wer": 0.09091,
+     "utmos": 2.5477
+    },
+    "chatterbox_mtl": {
+     "audio": "audio/chatterbox_mtl/norm_B001.flac",
+     "transcript": "Toplantıya 23 kişi katıldı ama sadece 7'si sonuna kadar kaldı.",
+     "wer": 0.0,
+     "utmos": 3.2833
+    },
+    "omnivoice": {
+     "audio": "audio/omnivoice/norm_B001.flac",
+     "transcript": "Toplantıya 23 kişi katıldı ama sadece 7'si sonuna kadar kaldı.",
+     "wer": 0.0,
+     "utmos": 2.6805
+    },
+    "zonos3_mini": {
+     "audio": "audio/zonos3_mini/norm_B001.flac",
+     "transcript": "Toplantıya 23 kişi katıldı ama sadece 7'si sonuna kadar kaldı.",
+     "wer": 0.0,
+     "utmos": 3.2061
+    },
+    "voxcpm2": {
+     "audio": "audio/voxcpm2/norm_B001.flac",
+     "transcript": "Toplantıya 23 kişi katıldı ama sadece 7'si sonuna kadar kaldı.",
+     "wer": 0.0,
+     "utmos": 3.2509
+    }
+   }
+  },
+  {
+   "cond": "norm",
+   "id": "B021",
+   "set": "B",
+   "category": "dates",
+   "text": "Toplantı 15 Mart Pazartesi günü saat 14.30'da başlayacak.",
+   "spoken": "Toplantı on beş Mart Pazartesi günü saat on dört otuzda başlayacak.",
+   "input": "Toplantı on beş Mart Pazartesi günü saat on dört otuzda başlayacak.",
+   "takes": {
+    "ema_lightning": {
+     "audio": "audio/ema_lightning/norm_B021.flac",
+     "transcript": "Toplantı 15 Mart pazartesi günü saat 14.30'da başlayacak.",
+     "wer": 0.0,
+     "utmos": 3.4375
+    },
+    "supertonic3": {
+     "audio": "audio/supertonic3/norm_B021.flac",
+     "transcript": "Toplantı 15 Mart pazartesi günü saat 14.30'da başlayacak.",
+     "wer": 0.0,
+     "utmos": 3.9562
+    },
+    "freyatts": {
+     "audio": "audio/freyatts/norm_B021.flac",
+     "transcript": "Toplantı 15 Mart Pazaritesi üyesi günümüz saat 14.30'da başlayacak.",
+     "wer": 0.27273,
+     "utmos": 2.8251
+    },
+    "antalia1": {
+     "audio": "audio/antalia1/norm_B021.flac",
+     "transcript": "Toplamlantı 15 Mart Pazartesi günü saat 14.30'da başlayacak.",
+     "wer": 0.09091,
+     "utmos": 2.6945
+    },
+    "chatterbox_mtl": {
+     "audio": "audio/chatterbox_mtl/norm_B021.flac",
+     "transcript": "Toplantı 15 Mart Pazartesi günü saat 14.30'da başlayacak.",
+     "wer": 0.0,
+     "utmos": 3.2915
+    },
+    "omnivoice": {
+     "audio": "audio/omnivoice/norm_B021.flac",
+     "transcript": "Toplantı 15 Mart Pazartesi günü saat 14.30'da başlayacak.",
+     "wer": 0.0,
+     "utmos": 2.9487
+    },
+    "zonos3_mini": {
+     "audio": "audio/zonos3_mini/norm_B021.flac",
+     "transcript": "Toplantı 15 Mart Pazartesi günü saat 14.30'da başlayacak.",
+     "wer": 0.0,
+     "utmos": 3.3047
+    },
+    "voxcpm2": {
+     "audio": "audio/voxcpm2/norm_B021.flac",
+     "transcript": "Toplantı 15 Mart Pazartesi günü saat 14.30'da başlayacak.",
+     "wer": 0.0,
+     "utmos": 3.0978
+    }
+   }
+  },
+  {
+   "cond": "norm",
+   "id": "B036",
+   "set": "B",
+   "category": "units",
+   "text": "Bu ceketin fiyatı 1.250 TL, indirimle 999 TL'ye düşmüş.",
+   "spoken": "Bu ceketin fiyatı bin iki yüz elli Türk lirası, indirimle dokuz yüz doksan dokuz Türk lirasına düşmüş.",
+   "input": "Bu ceketin fiyatı bin iki yüz elli Türk lirası, indirimle dokuz yüz doksan dokuz Türk lirasına düşmüş.",
+   "takes": {
+    "ema_lightning": {
+     "audio": "audio/ema_lightning/norm_B036.flac",
+     "transcript": "Bu ceketin fiyatı 1250 TL, indirimle 999 TL'ye düşmüş.",
+     "wer": 0.0,
+     "utmos": 3.0881
+    },
+    "supertonic3": {
+     "audio": "audio/supertonic3/norm_B036.flac",
+     "transcript": "Bu ceketin fiyatı 1250 TL, indirimle 999 TL'ye düşmüş.",
+     "wer": 0.0,
+     "utmos": 3.9084
+    },
+    "freyatts": {
+     "audio": "audio/freyatts/norm_B036.flac",
+     "transcript": "Bu ceketin fiyatı RR200'e yatı 1250 TL. İndirimde 990'lık var. 400'lük var. 3.000 TL.",
+     "wer": 1.23529,
+     "utmos": 1.7057
+    },
+    "antalia1": {
+     "audio": "audio/antalia1/norm_B036.flac",
+     "transcript": "Bu ceketin fiyatı 1250 TL, indirin 999 TL'ye düşmüş.",
+     "wer": 0.05882,
+     "utmos": 2.512
+    },
+    "chatterbox_mtl": {
+     "audio": "audio/chatterbox_mtl/norm_B036.flac",
+     "transcript": "Bu ceketin fiyatı 1250 TL, indirimle 999 TL'ye düşmüş.",
+     "wer": 0.0,
+     "utmos": 2.9354
+    },
+    "omnivoice": {
+     "audio": "audio/omnivoice/norm_B036.flac",
+     "transcript": "Bu ceketin fiyatı 1250 TL, indirimle 999 TL'ye düşmüş.",
+     "wer": 0.0,
+     "utmos": 2.7115
+    },
+    "zonos3_mini": {
+     "audio": "audio/zonos3_mini/norm_B036.flac",
+     "transcript": "Bu ceketin fiyatı 1250 TL, indirimli 999 TL'ye düşmüş.",
+     "wer": 0.05882,
+     "utmos": 3.1007
+    },
+    "voxcpm2": {
+     "audio": "audio/voxcpm2/norm_B036.flac",
+     "transcript": "Bu ceketin fiyatı 1250 TL. İndirimle 999 TL'ye düşmüş.",
+     "wer": 0.0,
+     "utmos": 2.5992
+    }
+   }
+  },
+  {
+   "cond": "norm",
+   "id": "B056",
+   "set": "B",
+   "category": "abbrev",
+   "text": "TBMM'de bugün yeni bütçe görüşülecek.",
+   "spoken": "Te be me mede bugün yeni bütçe görüşülecek.",
+   "input": "Te be me mede bugün yeni bütçe görüşülecek.",
+   "takes": {
+    "ema_lightning": {
+     "audio": "audio/ema_lightning/norm_B056.flac",
+     "transcript": "TBMM'de bugün yeni bütçe görüşülecek.",
+     "wer": 0.0,
+     "utmos": 2.9766
+    },
+    "supertonic3": {
+     "audio": "audio/supertonic3/norm_B056.flac",
+     "transcript": "TBMM'de bugün yeni bütçe görüşülecek.",
+     "wer": 0.0,
+     "utmos": 3.8916
+    },
+    "freyatts": {
+     "audio": "audio/freyatts/norm_B056.flac",
+     "transcript": "TBMM'de bugün de yeni bütçe görüşülecek.",
+     "wer": 0.125,
+     "utmos": 2.9338
+    },
+    "antalia1": {
+     "audio": "audio/antalia1/norm_B056.flac",
+     "transcript": "TBMM'de bugünün yeni bütçe görüşülecek.",
+     "wer": 0.125,
+     "utmos": 3.0468
+    },
+    "chatterbox_mtl": {
+     "audio": "audio/chatterbox_mtl/norm_B056.flac",
+     "transcript": "TBMM'de bugün yeni bütçe görüşülecek.",
+     "wer": 0.0,
+     "utmos": 3.026
+    },
+    "omnivoice": {
+     "audio": "audio/omnivoice/norm_B056.flac",
+     "transcript": "TBM'le de bugün yeni bütçe görüşülecek.",
+     "wer": 0.5,
+     "utmos": 2.9375
+    },
+    "zonos3_mini": {
+     "audio": "audio/zonos3_mini/norm_B056.flac",
+     "transcript": "TBMM'de bugün yeni bütçe görüşülecek.",
+     "wer": 0.0,
+     "utmos": 3.3451
+    },
+    "voxcpm2": {
+     "audio": "audio/voxcpm2/norm_B056.flac",
+     "transcript": "TEP ve M&M'de bugün yeni bütçe görüşülecek.",
+     "wer": 0.625,
+     "utmos": 2.7529
+    }
+   }
+  },
+  {
+   "cond": "norm",
+   "id": "B073",
+   "set": "B",
+   "category": "foreign",
+   "text": "Shakespeare'in oyunlarını lisede okumuştuk.",
+   "spoken": "Shakespeare'in oyunlarını lisede okumuştuk.",
+   "input": "Shakespeare'in oyunlarını lisede okumuştuk.",
+   "takes": {
+    "ema_lightning": {
+     "audio": "audio/ema_lightning/norm_B073.flac",
+     "transcript": "Shakespeare'in oyunlarını lisede okumuştuk.",
+     "wer": 0.0,
+     "utmos": 3.1815
+    },
+    "supertonic3": {
+     "audio": "audio/supertonic3/norm_B073.flac",
+     "transcript": "Shakespeare'in oyunlarını lisede okumuştuk.",
+     "wer": 0.0,
+     "utmos": 3.6987
+    },
+    "freyatts": {
+     "audio": "audio/freyatts/norm_B073.flac",
+     "transcript": "Shakespeare'lerin oyunlarını lisede okumuştuk.",
+     "wer": 0.25,
+     "utmos": 3.1746
+    },
+    "antalia1": {
+     "audio": "audio/antalia1/norm_B073.flac",
+     "transcript": "Sakes P.R.'in oyunlarını lisede okumuştuk.",
+     "wer": 1.0,
+     "utmos": 2.5014
+    },
+    "chatterbox_mtl": {
+     "audio": "audio/chatterbox_mtl/norm_B073.flac",
+     "transcript": "Shakespeare'in oyunlarını lisede okumuştuk.",
+     "wer": 0.0,
+     "utmos": 3.438
+    },
+    "omnivoice": {
+     "audio": "audio/omnivoice/norm_B073.flac",
+     "transcript": "Shakespeare'in oyunlarını lisede okumuştuk.",
+     "wer": 0.0,
+     "utmos": 3.1177
+    },
+    "zonos3_mini": {
+     "audio": "audio/zonos3_mini/norm_B073.flac",
+     "transcript": "Shakespeare'in oyunlarını lisede okumuştuk.",
+     "wer": 0.0,
+     "utmos": 3.4022
+    },
+    "voxcpm2": {
+     "audio": "audio/voxcpm2/norm_B073.flac",
+     "transcript": "Shakespeare'in oyunlarını lisede okumuştuk.",
+     "wer": 0.0,
+     "utmos": 3.2646
+    }
+   }
+  },
+  {
+   "cond": "norm",
+   "id": "B086",
+   "set": "B",
+   "category": "long",
+   "text": "Geçen hafta sonu annemle birlikte eski mahallemize gittik, çocukluğumun geçtiği sokaklarda dolaşırken o kadar çok şeyin değiştiğini gördüm ki bir an nerede olduğumu bile karıştırdım.",
+   "spoken": "Geçen hafta sonu annemle birlikte eski mahallemize gittik, çocukluğumun geçtiği sokaklarda dolaşırken o kadar çok şeyin değiştiğini gördüm ki bir an nerede olduğumu bile karıştırdım.",
+   "input": "Geçen hafta sonu annemle birlikte eski mahallemize gittik, çocukluğumun geçtiği sokaklarda dolaşırken o kadar çok şeyin değiştiğini gördüm ki bir an nerede olduğumu bile karıştırdım.",
+   "takes": {
+    "ema_lightning": {
+     "audio": "audio/ema_lightning/norm_B086.flac",
+     "transcript": "Geçen hafta sonu annemle birlikte eski mahallemize gittik. Çocukluğumun geçtiği sokaklarda dolaşırken o kadar çok şeyin değiştiğini gördüm ki bir an nerede olduğumu bile karıştırdım.",
+     "wer": 0.0,
+     "utmos": 3.4063
+    },
+    "supertonic3": {
+     "audio": "audio/supertonic3/norm_B086.flac",
+     "transcript": "Geçen hafta sonu annemle birlikte eski mahallemize gittik, çocukluğumun geçtiği sokaklarda dolaşırken o kadar çok şeyin değiştiğini gördüm ki bir an nerede olduğumu bile karıştırdım.",
+     "wer": 0.0,
+     "utmos": 3.7319
+    },
+    "freyatts": {
+     "audio": "audio/freyatts/norm_B086.flac",
+     "transcript": "Geçen hafta sonu annemle birlikte, eski muannemle birlikte eski mahallemize gittik. Bir an nerede olduğumu bile karıştırdım.",
+     "wer": 0.52,
+     "utmos": 1.5043
+    },
+    "antalia1": {
+     "audio": "audio/antalia1/norm_B086.flac",
+     "transcript": "Geçen hafta sonu annemle birlikte eski mahallemize gittik. Çocukluğumun geçtiği istiği sokaklar dolaşırken o kadar çok şeyin dokuşeğin değiştiğini gördüm. Nerede olduğumu bile karıştırdım.",
+     "wer": 0.24,
+     "utmos": 2.5163
+    },
+    "chatterbox_mtl": {
+     "audio": "audio/chatterbox_mtl/norm_B086.flac",
+     "transcript": "Geçen hafta sonu annemle birlikte eski mahallemize gittik, çocukluğumun geçtiği sokaklarda dolaşırken o kadar çok şeyin değiştiğini gördüm ki bir an nerede olduğumu bile karıştırdım.",
+     "wer": 0.0,
+     "utmos": 3.2068
+    },
+    "omnivoice": {
+     "audio": "audio/omnivoice/norm_B086.flac",
+     "transcript": "Geçen hafta sonu annemle birlikte eski mahallemize gittik. Çocukluğumun geçtiği sokaklarda dolaşırken o kadar çok şeyin değiştiğini gördüm ki bir an nerede olduğumu bile karıştırdım.",
+     "wer": 0.0,
+     "utmos": 3.0482
+    },
+    "zonos3_mini": {
+     "audio": "audio/zonos3_mini/norm_B086.flac",
+     "transcript": "Geçen hafta sonu annemle birlikte eski mahallemize gittik. Çocukluğumun geçtiği sokaklarda dolaşırken o kadar çok şeyin değiştiğini gördüm ki bir an nerede olduğumu bile karıştırdım.",
+     "wer": 0.0,
+     "utmos": 2.9346
+    },
+    "voxcpm2": {
+     "audio": "audio/voxcpm2/norm_B086.flac",
+     "transcript": "Geçen hafta sonu annemle birlikte eski mahallemize gittik. Çocukluğumun geçtiği sokaklarda dolaşırken o kadar çok şeyin değiştiğini gördüm ki bir an nerede olduğumu bile karıştırdım.",
+     "wer": 0.0,
+     "utmos": 2.6389
+    }
+   }
+  },
+  {
+   "cond": "norm",
+   "id": "B106",
+   "set": "B",
+   "category": "prosody",
+   "text": "Yarın sabah bize kahvaltıya gelecek misiniz?",
+   "spoken": "Yarın sabah bize kahvaltıya gelecek misiniz?",
+   "input": "Yarın sabah bize kahvaltıya gelecek misiniz?",
+   "takes": {
+    "ema_lightning": {
+     "audio": "audio/ema_lightning/norm_B106.flac",
+     "transcript": "Yarın sabah bize kahvaltıya gelecek misiniz?",
+     "wer": 0.0,
+     "utmos": 3.0941
+    },
+    "supertonic3": {
+     "audio": "audio/supertonic3/norm_B106.flac",
+     "transcript": "Yarın sabah bize kahvaltıya gelecek misiniz?",
+     "wer": 0.0,
+     "utmos": 3.8713
+    },
+    "freyatts": {
+     "audio": "audio/freyatts/norm_B106.flac",
+     "transcript": "Yarın sabah bize kahvaltıya gelecek misiniz?",
+     "wer": 0.0,
+     "utmos": 2.897
+    },
+    "antalia1": {
+     "audio": "audio/antalia1/norm_B106.flac",
+     "transcript": "Yarın sabah bize kahvaltıya gelecek misiniz?",
+     "wer": 0.0,
+     "utmos": 2.5099
+    },
+    "chatterbox_mtl": {
+     "audio": "audio/chatterbox_mtl/norm_B106.flac",
+     "transcript": "Yarın sabah bize kahvaltıya girecek misiniz?",
+     "wer": 0.16667,
+     "utmos": 3.5477
+    },
+    "omnivoice": {
+     "audio": "audio/omnivoice/norm_B106.flac",
+     "transcript": "Yarın sabah bize kahvaltıya gelecek misiniz?",
+     "wer": 0.0,
+     "utmos": 2.6974
+    },
+    "zonos3_mini": {
+     "audio": "audio/zonos3_mini/norm_B106.flac",
+     "transcript": "Yarın sabah bize kahvaltıya gelecek misiniz?",
+     "wer": 0.0,
+     "utmos": 3.634
+    },
+    "voxcpm2": {
+     "audio": "audio/voxcpm2/norm_B106.flac",
+     "transcript": "Yarın sabah bize kahvaltıya girecek misiniz?",
+     "wer": 0.16667,
+     "utmos": 2.5651
+    }
+   }
+  },
+  {
+   "cond": "norm",
+   "id": "B108",
+   "set": "B",
+   "category": "prosody",
+   "text": "Ne kadar güzel bir sürpriz bu, gerçekten hiç beklemiyordum!",
+   "spoken": "Ne kadar güzel bir sürpriz bu, gerçekten hiç beklemiyordum!",
+   "input": "Ne kadar güzel bir sürpriz bu, gerçekten hiç beklemiyordum!",
+   "takes": {
+    "ema_lightning": {
+     "audio": "audio/ema_lightning/norm_B108.flac",
+     "transcript": "Ne kadar güzel bir sürpriz bu. Gerçekten hiç beklemiyordum.",
+     "wer": 0.0,
+     "utmos": 3.3305
+    },
+    "supertonic3": {
+     "audio": "audio/supertonic3/norm_B108.flac",
+     "transcript": "Ne kadar güzel bir sürpriz bu, gerçekten hiç beklemiyordum.",
+     "wer": 0.0,
+     "utmos": 4.0837
+    },
+    "freyatts": {
+     "audio": "audio/freyatts/norm_B108.flac",
+     "transcript": "Ne kadar güzel bir sürpriz bu. Gerçekten hiç beklemiyordum.",
+     "wer": 0.0,
+     "utmos": 2.4645
+    },
+    "antalia1": {
+     "audio": "audio/antalia1/norm_B108.flac",
+     "transcript": "Ne kadar güzel bir sürpriz bu. Gerçekten hiç beklemiyordum.",
+     "wer": 0.0,
+     "utmos": 2.1293
+    },
+    "chatterbox_mtl": {
+     "audio": "audio/chatterbox_mtl/norm_B108.flac",
+     "transcript": "Ne kadar güzel bir sürpriz bu. Gerçekten hiç beklemiyordum.",
+     "wer": 0.0,
+     "utmos": 3.1519
+    },
+    "omnivoice": {
+     "audio": "audio/omnivoice/norm_B108.flac",
+     "transcript": "Ne kadar güzel bir sürpriz bu. Gerçekten hiç beklemiyordum.",
+     "wer": 0.0,
+     "utmos": 2.8527
+    },
+    "zonos3_mini": {
+     "audio": "audio/zonos3_mini/norm_B108.flac",
+     "transcript": "Ne kadar güzel bir sürpriz bu. Gerçekten hiç beklemiyordum.",
+     "wer": 0.0,
+     "utmos": 3.1605
+    },
+    "voxcpm2": {
+     "audio": "audio/voxcpm2/norm_B108.flac",
+     "transcript": "Ne kadar güzel bir sürpriz bu. Gerçekten hiç beklemiyordum.",
+     "wer": 0.0,
+     "utmos": 2.851
+    }
+   }
+  },
+  {
+   "cond": "norm",
+   "id": "B049",
+   "set": "B",
+   "category": "units",
+   "text": "Kredi faizi aylık %3,5'ten %2,9'a indi.",
+   "spoken": "Kredi faizi aylık yüzde üç virgül beşten yüzde iki virgül dokuza indi.",
+   "input": "Kredi faizi aylık yüzde üç virgül beşten yüzde iki virgül dokuza indi.",
+   "takes": {
+    "ema_lightning": {
+     "audio": "audio/ema_lightning/norm_B049.flac",
+     "transcript": "Kredi faizi aylık %3,5'ten %2,9'a indi.",
+     "wer": 0.0,
+     "utmos": 2.7736
+    },
+    "supertonic3": {
+     "audio": "audio/supertonic3/norm_B049.flac",
+     "transcript": "Kredi faizi aylık %3,5'ten %2,9'a indi.",
+     "wer": 0.0,
+     "utmos": 3.8947
+    },
+    "freyatts": {
+     "audio": "audio/freyatts/norm_B049.flac",
+     "transcript": "Kredi faiz aylık %2,5'den %2,9 ayında.",
+     "wer": 0.58333,
+     "utmos": 2.6781
+    },
+    "antalia1": {
+     "audio": "audio/antalia1/norm_B049.flac",
+     "transcript": "Kredi faizi aylık %3,5'ten %2,9'a indi.",
+     "wer": 0.0,
+     "utmos": 2.4526
+    },
+    "chatterbox_mtl": {
+     "audio": "audio/chatterbox_mtl/norm_B049.flac",
+     "transcript": "Kredi faizi aylık %3,5'den %2,9'a indi.",
+     "wer": 0.25,
+     "utmos": 2.9696
+    },
+    "omnivoice": {
+     "audio": "audio/omnivoice/norm_B049.flac",
+     "transcript": "Kredi faiz aylık %3,5'den %2,9'a indi.",
+     "wer": 0.33333,
+     "utmos": 2.4991
+    },
+    "zonos3_mini": {
+     "audio": "audio/zonos3_mini/norm_B049.flac",
+     "transcript": "Kredi faizi aylık %3,5'den %2,9'a indi.",
+     "wer": 0.25,
+     "utmos": 2.5989
+    },
+    "voxcpm2": {
+     "audio": "audio/voxcpm2/norm_B049.flac",
+     "transcript": "Kredi faizi aylık %3,5'den %2,9'a indi.",
+     "wer": 0.25,
+     "utmos": 2.2081
+    }
+   }
+  },
+  {
+   "cond": "raw",
+   "id": "B021",
+   "set": "B",
+   "category": "dates",
+   "text": "Toplantı 15 Mart Pazartesi günü saat 14.30'da başlayacak.",
+   "spoken": "Toplantı on beş Mart Pazartesi günü saat on dört otuzda başlayacak.",
+   "input": "Toplantı 15 Mart Pazartesi günü saat 14.30'da başlayacak.",
+   "takes": {
+    "ema_lightning": {
+     "audio": "audio/ema_lightning/raw_B021.flac",
+     "transcript": "Toplantı 15 Mart pazartesi günü saat 14.30'da başlayacak.",
+     "wer": 0.0,
+     "utmos": 3.4375
+    },
+    "supertonic3": {
+     "audio": "audio/supertonic3/raw_B021.flac",
+     "transcript": "Toplantı 15 Mart Pazartesi günü saat 14.30'da başlayacak.",
+     "wer": 0.0,
+     "utmos": 3.6376
+    },
+    "freyatts": {
+     "audio": "audio/freyatts/raw_B021.flac",
+     "transcript": "Toplantı 15 Mart Pazar tesircisi günü saat 1430'da başlayacak.",
+     "wer": 0.36364,
+     "utmos": 2.5771
+    },
+    "antalia1": {
+     "audio": "audio/antalia1/raw_B021.flac",
+     "transcript": "Toplam plantı 15 Mart pazartesi günü saat 14.30'da başlayacak.",
+     "wer": 0.18182,
+     "utmos": 2.5819
+    },
+    "chatterbox_mtl": {
+     "audio": "audio/chatterbox_mtl/raw_B021.flac",
+     "transcript": "Toplantı İmbize Mart Pazartesi günü saat 14.00 başlayacak.",
+     "wer": 0.27273,
+     "utmos": 3.2355
+    },
+    "omnivoice": {
+     "audio": "audio/omnivoice/raw_B021.flac",
+     "transcript": "Toplantı 15 Mart Pazartesi günü saat 13.00'da başlayacak.",
+     "wer": 0.54545,
+     "utmos": 3.0774
+    },
+    "zonos3_mini": {
+     "audio": "audio/zonos3_mini/raw_B021.flac",
+     "transcript": "Toplantı 15 Mart pazartesi günü saat 14.30'da başlayacak.",
+     "wer": 0.0,
+     "utmos": 3.652
+    },
+    "voxcpm2": {
+     "audio": "audio/voxcpm2/raw_B021.flac",
+     "transcript": "Toplantı 15 Mart Pazartesi günü saat 14.30'da başlayacak.",
+     "wer": 0.0,
+     "utmos": 3.0687
+    }
+   }
+  },
+  {
+   "cond": "raw",
+   "id": "B036",
+   "set": "B",
+   "category": "units",
+   "text": "Bu ceketin fiyatı 1.250 TL, indirimle 999 TL'ye düşmüş.",
+   "spoken": "Bu ceketin fiyatı bin iki yüz elli Türk lirası, indirimle dokuz yüz doksan dokuz Türk lirasına düşmüş.",
+   "input": "Bu ceketin fiyatı 1.250 TL, indirimle 999 TL'ye düşmüş.",
+   "takes": {
+    "ema_lightning": {
+     "audio": "audio/ema_lightning/raw_B036.flac",
+     "transcript": "Bu ceketin fiyatı 1250 TL, indirimle 999 TL'ye düşmüş.",
+     "wer": 0.0,
+     "utmos": 3.0881
+    },
+    "supertonic3": {
+     "audio": "audio/supertonic3/raw_B036.flac",
+     "transcript": "Bu ceketin fiyatı 1250 TL, indirimle 999 TL'ye düşmüş.",
+     "wer": 0.0,
+     "utmos": 3.8405
+    },
+    "freyatts": {
+     "audio": "audio/freyatts/raw_B036.flac",
+     "transcript": "Bu ceketin fiyatı 1200-1250 TL'tir. İndirim 999 TL'ye 3.",
+     "wer": 0.47059,
+     "utmos": 2.2188
+    },
+    "antalia1": {
+     "audio": "audio/antalia1/raw_B036.flac",
+     "transcript": "Bu ceketin fiyatı 1250 Türk Lirası, indiri 999 Türk Lirası'ya düşmüş.",
+     "wer": 0.11765,
+     "utmos": 2.6078
+    },
+    "chatterbox_mtl": {
+     "audio": "audio/chatterbox_mtl/raw_B036.flac",
+     "transcript": "Bu ceketin fiyatı ileri bir yoruluncu TL'li indirimle ney neyin dövücü zor düşmüş.",
+     "wer": 0.76471,
+     "utmos": 2.7034
+    },
+    "omnivoice": {
+     "audio": "audio/omnivoice/raw_B036.flac",
+     "transcript": "Bu cekten fiyatı in içeğim TL indirimle 99 TL'ye düşmüş.",
+     "wer": 0.41176,
+     "utmos": 2.9624
+    },
+    "zonos3_mini": {
+     "audio": "audio/zonos3_mini/raw_B036.flac",
+     "transcript": "Bu ceketin fiyatı 1.250 TL. İndirimle 999.99",
+     "wer": 0.17647,
+     "utmos": 2.9104
+    },
+    "voxcpm2": {
+     "audio": "audio/voxcpm2/raw_B036.flac",
+     "transcript": "Bu ceketin fiyatı 1250 TL, indirimle 999 TL'ye düşmüş.",
+     "wer": 0.0,
+     "utmos": 2.8876
+    }
+   }
+  },
+  {
+   "cond": "raw",
+   "id": "B049",
+   "set": "B",
+   "category": "units",
+   "text": "Kredi faizi aylık %3,5'ten %2,9'a indi.",
+   "spoken": "Kredi faizi aylık yüzde üç virgül beşten yüzde iki virgül dokuza indi.",
+   "input": "Kredi faizi aylık %3,5'ten %2,9'a indi.",
+   "takes": {
+    "ema_lightning": {
+     "audio": "audio/ema_lightning/raw_B049.flac",
+     "transcript": "Kredi faizi aylık %3,5'ten %2,9'a indi.",
+     "wer": 0.0,
+     "utmos": 2.7736
+    },
+    "supertonic3": {
+     "audio": "audio/supertonic3/raw_B049.flac",
+     "transcript": "Kredi faizi aylık 145'ten 1209'a indi.",
+     "wer": 0.41667,
+     "utmos": 3.7925
+    },
+    "freyatts": {
+     "audio": "audio/freyatts/raw_B049.flac",
+     "transcript": "Kredi faizi Aile 135'ten 2009'a indi.",
+     "wer": 0.5,
+     "utmos": 3.2708
+    },
+    "antalia1": {
+     "audio": "audio/antalia1/raw_B049.flac",
+     "transcript": "Kredi faizi aylık %3,5'den %2,9'a indi.",
+     "wer": 0.25,
+     "utmos": 2.3436
+    },
+    "chatterbox_mtl": {
+     "audio": "audio/chatterbox_mtl/raw_B049.flac",
+     "transcript": "Kredi faizi aylık potatan potata miyiviten miyivitin miyivinle aynıdır.",
+     "wer": 0.75,
+     "utmos": 3.2465
+    },
+    "omnivoice": {
+     "audio": "audio/omnivoice/raw_B049.flac",
+     "transcript": "Kredi faiz aylık 3'ü 1'çten 2 dolu sayındı.",
+     "wer": 0.75,
+     "utmos": 3.2474
+    },
+    "zonos3_mini": {
+     "audio": "audio/zonos3_mini/raw_B049.flac",
+     "transcript": "Kredi faizi aylık %3.5'den %9'a indi.",
+     "wer": 0.41667,
+     "utmos": 2.9351
+    },
+    "voxcpm2": {
+     "audio": "audio/voxcpm2/raw_B049.flac",
+     "transcript": "GRIFAZI aylık %3,5'den %2,9'a indi.",
+     "wer": 0.41667,
+     "utmos": 2.0759
+    }
+   }
+  }
+ ],
+ "figures": [
+  {
+   "src": "fig/fig_wer.png",
+   "title": "Pronunciation accuracy",
+   "caption": "Corpus WER on Set A with 95% bootstrap intervals. The dashed line is natural FLEURS speech scored the same way."
+  },
+  {
+   "src": "fig/fig_utmos.png",
+   "title": "Predicted naturalness",
+   "caption": "Mean UTMOS on Set A with 95% bootstrap intervals. The dashed line is natural FLEURS speech."
+  },
+  {
+   "src": "fig/fig_rtf.png",
+   "title": "Speed",
+   "caption": "Median real-time factor per sentence length on a T4 (log scale). Right of the dashed line is slower than real time."
+  },
+  {
+   "src": "fig/fig_pareto.png",
+   "title": "Trade-off",
+   "caption": "WER against real-time factor; marker area grows with parameter count. Blue models are not beaten on WER, UTMOS, speed and size at once."
+  },
+  {
+   "src": "fig/fig_setb_heatmap.png",
+   "title": "Turkish stress test",
+   "caption": "WER (%) per category. Left: normalized input. Right: raw written text, read by each model's own front end."
+  },
+  {
+   "src": "fig/fig_cd_wer.png",
+   "title": "Ranking with significance",
+   "caption": "Average rank of per-sentence WER on Set A. Models joined by a bar do not differ significantly (Wilcoxon, Holm, α = 0.05)."
+  }
+ ],
+ "table": {
+  "header": [
+   "Model",
+   "WER % [95% CI]",
+   "CER %",
+   "WER % 8 kHz",
+   "Clean %",
+   "Fail %",
+   "UTMOS [95% CI]",
+   "RTF med",
+   "TTFA s",
+   "Params M",
+   "VRAM MB",
+   "License"
+  ],
+  "rows": [
+   [
+    "EMA Lightning",
+    "0.72 [0.42, 1.06]",
+    "0.22",
+    "0.98",
+    "95.8",
+    "0.0",
+    "3.30 [3.28, 3.33]",
+    "0.017",
+    "0.053",
+    "8.6",
+    "271",
+    "Apache-2.0"
+   ],
+   [
+    "Supertonic 3",
+    "0.87 [0.52, 1.28]",
+    "0.19",
+    "0.94",
+    "95.5",
+    "0.67",
+    "3.95 [3.93, 3.97]",
+    "0.074",
+    "0.492",
+    "99.2",
+    "1041",
+    "OpenRAIL-M"
+   ],
+   [
+    "FreyaTTS-small",
+    "12.32 [11.02, 13.74]",
+    "5.01",
+    "13.09",
+    "46.7",
+    "4.85",
+    "2.81 [2.78, 2.84]",
+    "0.261",
+    "1.057",
+    "277.4",
+    "1977",
+    "Apache-2.0"
+   ],
+   [
+    "Antalia-1",
+    "7.08 [6.44, 7.73]",
+    "2.97",
+    "7.16",
+    "63.4",
+    "0.67",
+    "2.80 [2.78, 2.82]",
+    "1.17",
+    "6.796",
+    "417.0",
+    "3069",
+    "OpenRAIL-M"
+   ],
+   [
+    "Chatterbox Multilingual",
+    "3.09 [2.55, 3.66]",
+    "0.74",
+    "3.21",
+    "82.5",
+    "1.01",
+    "3.29 [3.27, 3.31]",
+    "1.095",
+    "5.17",
+    "801.3",
+    "4615",
+    "MIT"
+   ],
+   [
+    "OmniVoice",
+    "2.22 [1.77, 2.70]",
+    "0.66",
+    "2.45",
+    "85.9",
+    "0.4",
+    "3.12 [3.10, 3.13]",
+    "0.543",
+    "2.211",
+    "812.9",
+    "2613",
+    "CC-BY-NC-4.0"
+   ],
+   [
+    "ZONOS3-Mini",
+    "2.66 [2.02, 3.36]",
+    "0.99",
+    "2.71",
+    "87.4",
+    "2.09",
+    "3.28 [3.26, 3.30]",
+    "0.516",
+    "2.766",
+    "1041.5",
+    "4751",
+    "Apache-2.0"
+   ],
+   [
+    "VoxCPM2",
+    "3.80 [3.26, 4.37]",
+    "1.23",
+    "4.1",
+    "79.1",
+    "1.35",
+    "2.92 [2.90, 2.94]",
+    "2.79",
+    "0.471",
+    "2384.2",
+    "11987",
+    "Apache-2.0"
+   ]
+  ]
+ },
+ "n_takes": 14490,
+ "natural_wer": 0.05166051660516605
+}
