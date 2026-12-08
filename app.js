@@ -174,6 +174,8 @@ function step2(data, pairs) {
   const render = () => {
     stop();
     for (const b of pick.children) b.setAttribute("aria-pressed", String(b.dataset.id === pair.raw.id));
+    // the selected sentence as written, and its ground truth (the spoken form every model should say)
+    showDiff(pair.raw.text, pair.raw.spoken, "s2-written", "s2-spoken");
     const head = el("div", { className: "g-head" },
       el("div", {}, "Model, by raw-text WER"), el("div", {}, "Raw written text · what Whisper heard"), el("div", {}, "Normalized text · what Whisper heard"));
     // worst raw-text reading first, so the striking cases sit at the top; ties keep the results order
@@ -279,6 +281,7 @@ function race(data) {
     }
   };
   const end = () => {
+    if (window.Orb) window.Orb.state("ready");
     go.textContent = "Run again";
     $("race-live").textContent = "Finished. " + models.map((r) => `${r.name} ${secs(r.time)} seconds`).join(", ")
       + `. Real time is ${RACE_SECONDS} seconds.`;
@@ -305,6 +308,7 @@ function race(data) {
       return end();
     }
     go.textContent = "Restart";
+    if (window.Orb) window.Orb.state("connecting");  // working, until the last runner is in
     t0 = performance.now();
     raf = requestAnimationFrame(tick);
   });

@@ -8,14 +8,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <a class="skip" href="#step-1">Skip to step 1</a>
 
   <div class="shell">
     <aside class="rail">
-      <canvas id="orb" aria-hidden="true"></canvas>
+      <canvas id="orb" data-variant="painted" data-palette="lagoon" aria-hidden="true"></canvas>
       <div class="rail-text">
         <p class="brand">Turkish TTS benchmark</p>
         <p class="rail-sub">8 open models · one protocol · NVIDIA T4</p>
@@ -54,6 +54,11 @@
         <h2 id="s2-title">It is not one model's problem</h2>
         <p class="do">Play Chatterbox Multilingual on the raw text, then on the normalized text.</p>
         <div class="picker" role="group" aria-label="Sentence" id="s2-sentences"></div>
+        <div class="truth" id="s2-truth">
+          <p class="line"><span class="tag">Written</span><span class="say" id="s2-written"></span></p>
+          <p class="line"><span class="tag">Ground truth</span><span class="say spoken" id="s2-spoken"></span></p>
+          <p class="truth-note">The ground truth is what every model should say. WER compares what Whisper heard with it, after normalizer-tr 0.8.2 on both sides.</p>
+        </div>
         <div class="grid8" id="s2-grid"></div>
         <p class="aside" id="s2-note"></p>
       </section>
@@ -126,12 +131,13 @@
 
       <footer class="foot">
         <p>Ulaş Ceylan and Tamer Kanak. MSc course project, Advanced Information Systems, 2026.</p>
+        <p>Orb: <a href="https://github.com/imuvrays1/voice-orb">Voice orb by UV</a> (MIT License, ported to plain JavaScript for this page).</p>
         <p>Set A sentences: Freya-TR-Eval (CC-BY-4.0). Reference voice for the cloning models: FLEURS Turkish (CC-BY-4.0). Each model's weights are under the license listed in the results table.</p>
       </footer>
     </main>
   </div>
 
-  <script src="orb.js?v=5" defer></script>
-  <script src="app.js?v=5" defer></script>
+  <script src="voice-orb/voice-orb.js?v=6" defer></script>
+  <script src="app.js?v=6" defer></script>
 </body>
 </html>

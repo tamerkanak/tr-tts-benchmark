@@ -9,7 +9,7 @@ Eight open-source Turkish text-to-speech models (EMA Lightning, Supertonic 3, Om
 3. **Speed race:** every model produces five seconds of speech at its measured T4 speed (median real-time factor), replayed in real time against a real-time reference lane.
 4. **What the numbers say:** the headline numbers and the Pareto front, with the full results table, all figures, 14 sentences × 8 models and the method folded below.
 
-An orb in the side rail reacts to whatever is playing and to each finish in the race.
+An orb in the side rail reacts to whatever is playing and to each finish in the race. It is [Voice orb by UV](https://github.com/imuvrays1/voice-orb) (MIT), ported to plain JavaScript in `voice-orb/voice-orb.js` with its licence in `voice-orb/LICENSE`.
 
 WER is computed after Turkish text normalization with normalizer-tr 0.8.2 (Turkish İ/ı casing, apostrophe suffixes joined, numbers spelled out) on both the reference and the transcript.
 
