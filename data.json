@@ -4,42 +4,50 @@
   {
    "key": "ema_lightning",
    "name": "EMA Lightning",
-   "license": "Apache-2.0"
+   "license": "Apache-2.0",
+   "rtf": 0.01695
   },
   {
    "key": "supertonic3",
    "name": "Supertonic 3",
-   "license": "OpenRAIL-M"
+   "license": "OpenRAIL-M",
+   "rtf": 0.0741
   },
   {
    "key": "omnivoice",
    "name": "OmniVoice",
-   "license": "CC-BY-NC-4.0"
+   "license": "CC-BY-NC-4.0",
+   "rtf": 0.5432
   },
   {
    "key": "zonos3_mini",
    "name": "ZONOS3-Mini",
-   "license": "Apache-2.0"
+   "license": "Apache-2.0",
+   "rtf": 0.51635
   },
   {
    "key": "chatterbox_mtl",
    "name": "Chatterbox Multilingual",
-   "license": "MIT"
+   "license": "MIT",
+   "rtf": 1.09495
   },
   {
    "key": "voxcpm2",
    "name": "VoxCPM2",
-   "license": "Apache-2.0"
+   "license": "Apache-2.0",
+   "rtf": 2.78955
   },
   {
    "key": "antalia1",
    "name": "Antalia-1",
-   "license": "OpenRAIL-M"
+   "license": "OpenRAIL-M",
+   "rtf": 1.1695
   },
   {
    "key": "freyatts",
    "name": "FreyaTTS-small",
-   "license": "Apache-2.0"
+   "license": "Apache-2.0",
+   "rtf": 0.2606
   }
  ],
  "items": [
@@ -1033,5 +1041,29 @@
   ]
  },
  "n_takes": 14490,
- "natural_wer": 0.05166051660516605
+ "natural_wer": 0.05166051660516605,
+ "headline": {
+  "n_good": 6,
+  "raw_gain_pts": 7.722764025000001,
+  "spread_pts": 3.08531492,
+  "n_models": 8,
+  "n_raw_worse": 8,
+  "chatterbox": {
+   "norm": 0.0245061265,
+   "raw": 0.2093023256
+  },
+  "pareto": [
+   "ema_lightning",
+   "supertonic3"
+  ],
+  "fastest": {
+   "key": "ema_lightning",
+   "rtf": 0.01695,
+   "vram_mb": 270.9
+  },
+  "natural": {
+   "key": "supertonic3",
+   "utmos": 3.9503550842
+  }
+ }
 }

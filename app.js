@@ -1,11 +1,15 @@
-// Static version of the class demo. Everything shown comes from data.json, which
+// Guided version of the class demo. Everything shown comes from data.json, which
 // site/build_site.py writes from the benchmark results.
 
+const DEMO = {
+  sentence: "B049",           // "Kredi faizi aylık %3,5'ten %2,9'a indi."
+  step1Model: "supertonic3",  // reads the raw numbers wrong, the normalized ones right
+  focus: "chatterbox_mtl",    // the model step 2 asks to play first
+};
 const CATEGORY = {
   decl: "Everyday", numbers: "Numbers with suffixes", dates: "Dates and times", units: "Currency and units",
   abbrev: "Abbreviation", foreign: "Foreign name", long: "Long sentence", prosody: "Question or exclamation",
 };
-const BUNDLED_NORMALIZER = { ema_lightning: "EMA Lightning runs normalizer-tr inside its own package, so its raw input is written out as well. That is why both versions sound alike." };
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => {
@@ -14,6 +18,7 @@ const el = (tag, props = {}, ...kids) => {
   return n;
 };
 const pct = (x) => `${Math.round(x * 100)}%`;
+const pct1 = (x) => `${(x * 100).toFixed(1)}%`;
 
 // ---------------------------------------------------------------- one player
 
@@ -33,6 +38,17 @@ audio.addEventListener("timeupdate", () => {
 });
 audio.addEventListener("ended", stop);
 
+// route the player through the orb first (once), then play
+function start(src, button, row) {
+  stop();
+  audio.src = src;
+  current = { button, row };
+  button.setAttribute("aria-pressed", "true");
+  row.classList.add("playing");
+  const hooked = window.Orb ? window.Orb.listen(audio) : Promise.resolve();
+  hooked.finally(() => audio.play().catch(stop));
+}
+
 function playButton(src, label, row) {
   const b = el("button", { className: "play", type: "button" });
   b.setAttribute("aria-label", `Play: ${label}`);
@@ -45,12 +61,7 @@ function playButton(src, label, row) {
       else { audio.pause(); b.setAttribute("aria-pressed", "false"); }
       return;
     }
-    stop();
-    audio.src = src;
-    current = { button: b, row };
-    b.setAttribute("aria-pressed", "true");
-    row.classList.add("playing");
-    audio.play().catch(stop);
+    start(typeof src === "function" ? src() : src, b, row);
   });
   return b;
 }
@@ -58,16 +69,26 @@ function playButton(src, label, row) {
 // one row: play | who | WER | UTMOS | what Whisper heard
 function takeRow(take, who, sub) {
   const row = el("div", { className: "take" });
-  const heard = el("p", { className: "heard" + (take.transcript ? "" : " none") }, take.transcript || "(nothing)");
-  heard.style.margin = "0";
   row.append(
     playButton(take.audio, sub ? `${who}, ${sub}` : who, row),
     el("div", { className: "who" }, who, ...(sub ? [el("small", {}, sub)] : [])),
     el("div", { className: "num" + (take.wer > 0 ? " bad" : "") }, pct(take.wer), el("small", {}, "WER")),
     el("div", { className: "num" }, take.utmos == null ? "–" : take.utmos.toFixed(2), el("small", {}, "UTMOS")),
-    heard,
+    el("p", { className: "heard" + (take.transcript ? "" : " none") }, take.transcript || "(nothing)"),
   );
   return row;
+}
+
+// one cell of the eight-model grid: play | WER, then what Whisper heard
+function takeCell(take, label, cond) {
+  const c = el("div", { className: "cell" });
+  c.append(
+    el("small", { className: "cond" }, cond),
+    playButton(take.audio, label, c),
+    el("div", { className: "num" + (take.wer > 0 ? " bad" : "") }, `${pct(take.wer)} `, el("span", { className: "unit" }, "WER")),
+    el("p", { className: "heard" + (take.transcript ? "" : " none") }, take.transcript || "(nothing)"),
+  );
+  return c;
 }
 
 // ------------------------------------------------- written vs spoken diff
@@ -119,52 +140,183 @@ function changedSpans(words, changed) {
   return spans.map((s) => s.join(" ").replace(/[,.;:!?]+$/, "")).join(", ");
 }
 
-// ------------------------------------------------------------- sections
+function showDiff(written, spoken, idW, idS) {
+  const a = written.split(" "), b = spoken.split(" ");
+  const [am, bm] = diffWords(a, b);
+  $(idW).replaceChildren(marked(a, am, "w"));
+  $(idS).replaceChildren(marked(b, bm, "s"));
+}
 
-function normSection(data) {
-  const raw = data.items.filter((i) => i.cond === "raw");
-  const pairs = raw.map((r) => ({ raw: r, norm: data.items.find((i) => i.cond === "norm" && i.id === r.id) }))
+// ------------------------------------------------------------- the steps
+
+const nameOf = (data, key) => (data.models.find((m) => m.key === key) || { name: key }).name;
+
+// stress-test sentences that exist both as raw text and as normalized input
+function rawNormPairs(data) {
+  return data.items.filter((i) => i.cond === "raw")
+    .map((r) => ({ raw: r, norm: data.items.find((i) => i.cond === "norm" && i.id === r.id) }))
     .filter((p) => p.norm);
-  if (!pairs.length) { document.querySelector(".norm").hidden = true; return; }
-  // start with the model whose stress-test WER rises most on raw text (from the results table)
-  let model = "chatterbox_mtl";
-  let pair = pairs[pairs.length - 1];
+}
 
-  const sentences = $("norm-sentences"), models = $("norm-models");
+function step1(data, pairs) {
+  const p = pairs.find((x) => x.raw.id === DEMO.sentence) || pairs[pairs.length - 1];
+  showDiff(p.raw.text, p.norm.input, "s1-written", "s1-spoken");
+  const name = nameOf(data, DEMO.step1Model);
+  $("s1-takes").replaceChildren(
+    takeRow(p.raw.takes[DEMO.step1Model], "Raw written text", name),
+    takeRow(p.norm.takes[DEMO.step1Model], "Normalized text", name),
+  );
+}
+
+function step2(data, pairs) {
+  let pair = pairs.find((x) => x.raw.id === DEMO.sentence) || pairs[pairs.length - 1];
+  const pick = $("s2-sentences");
   const render = () => {
-    const a = pair.raw.text.split(" "), b = pair.norm.input.split(" ");
-    const [am, bm] = diffWords(a, b);
-    $("norm-written").replaceChildren(marked(a, am, "w"));
-    $("norm-spoken").replaceChildren(marked(b, bm, "s"));
-    for (const btn of sentences.children) btn.setAttribute("aria-pressed", String(btn.dataset.id === pair.raw.id));
-    for (const btn of models.children) btn.setAttribute("aria-pressed", String(btn.dataset.key === model));
     stop();
-    const name = data.models.find((m) => m.key === model).name;
-    $("norm-takes").replaceChildren(
-      takeRow(pair.raw.takes[model], "Raw written text", name),
-      takeRow(pair.norm.takes[model], "Normalized text", name),
-    );
-    const note = BUNDLED_NORMALIZER[model];
-    $("norm-note").hidden = !note;
-    $("norm-note").textContent = note || "";
+    for (const b of pick.children) b.setAttribute("aria-pressed", String(b.dataset.id === pair.raw.id));
+    const head = el("div", { className: "g-head" },
+      el("div", {}, "Model, by raw-text WER"), el("div", {}, "Raw written text · what Whisper heard"), el("div", {}, "Normalized text · what Whisper heard"));
+    // worst raw-text reading first, so the striking cases sit at the top; ties keep the results order
+    const rank = (m) => (m.key === DEMO.focus ? 0.001 : 0);
+    const shown = data.models.filter((m) => pair.raw.takes[m.key] && pair.norm.takes[m.key])
+      .map((m, i) => ({ m, i, w: pair.raw.takes[m.key].wer + rank(m) }))
+      .sort((a, b) => b.w - a.w || a.i - b.i).map((x) => x.m);
+    const rows = shown.map((m) =>
+      el("div", { className: "g-row" + (m.key === DEMO.focus ? " focus" : "") },
+        el("div", { className: "g-name" }, m.name),
+        takeCell(pair.raw.takes[m.key], `${m.name}, raw text`, "Raw written text"),
+        takeCell(pair.norm.takes[m.key], `${m.name}, normalized text`, "Normalized text")));
+    $("s2-grid").replaceChildren(head, ...rows);
   };
-
   for (const p of pairs) {
     const words = p.raw.text.split(" ");
     const [am] = diffWords(words, p.norm.input.split(" "));
     const b = el("button", { type: "button" }, changedSpans(words, am));
     b.dataset.id = p.raw.id;
+    b.title = p.raw.text;
     b.addEventListener("click", () => { pair = p; render(); });
-    sentences.append(b);
-  }
-  for (const m of data.models) {
-    const b = el("button", { type: "button" }, m.name);
-    b.dataset.key = m.key;
-    b.addEventListener("click", () => { model = m.key; render(); });
-    models.append(b);
+    pick.append(b);
   }
   render();
+  const h = data.headline;
+  $("s2-note").textContent = `EMA Lightning runs normalizer-tr inside its own package, so its raw input is written out too. `
+    + `Over all 120 stress-test sentences, raw text raised WER for ${h.n_raw_worse === h.n_models ? "all" : h.n_raw_worse + " of"} ${h.n_models} models; `
+    + `${nameOf(data, "chatterbox_mtl")} went from ${pct1(h.chatterbox.norm)} to ${pct1(h.chatterbox.raw)}.`;
 }
+
+function step4(data) {
+  const h = data.headline;
+  const front = h.pareto.map((k) => {
+    const why = k === h.fastest.key ? `fastest, RTF ${h.fastest.rtf.toFixed(3)}, ${Math.round(h.fastest.vram_mb)} MB`
+      : k === h.natural.key ? `most natural, UTMOS ${h.natural.utmos.toFixed(2)}` : "";
+    return why ? `${nameOf(data, k)} (${why})` : nameOf(data, k);
+  });
+  const stats = [
+    [`+${h.raw_gain_pts.toFixed(1)}`, true, `WER points that raw text adds, on average, for the ${h.n_good} models under 5% WER (stress test).`],
+    [h.spread_pts.toFixed(1), false, `WER points between the best and the worst of those ${h.n_good} models on normalized everyday text.`],
+    [String(h.pareto.length), false, `models that no other model beats on accuracy, naturalness, speed and size at once: ${front.join(" and ")}.`],
+  ];
+  $("s4-stats").replaceChildren(...stats.map(([big, accent, text]) =>
+    el("div", { className: "stat" }, el("b", { className: accent ? "accent" : "" }, big), el("span", {}, text))));
+  const f = data.figures.find((x) => x.src.endsWith("fig_pareto.png"));
+  if (f) {
+    $("s4-figure").replaceChildren(
+      el("a", { href: f.src }, el("img", { src: f.src, alt: `${f.title}. ${f.caption}`, loading: "lazy" })),
+      el("figcaption", {}, el("b", {}, `${f.title}. `), f.caption));
+  }
+}
+
+// ------------------------------------------------------------- speed race
+
+const RACE_SECONDS = 5;  // every runner produces this much speech: lane time = median RTF × 5 s
+const ordinal = (n) => n + ({ 1: "st", 2: "nd", 3: "rd" }[n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] || "th");
+const secs = (s) => (s < 10 ? s.toFixed(2) : s.toFixed(1));
+
+function race(data) {
+  const lanes = $("race-lanes"), go = $("race-go"), clock = $("race-clock");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const runners = [
+    ...data.models.map((m) => ({ name: m.name, rtf: m.rtf })),
+    { name: "Real time", sub: "saying it aloud", rtf: 1, ref: true },
+  ].map((r) => ({ ...r, time: r.rtf * RACE_SECONDS }));
+  const models = runners.filter((r) => !r.ref).sort((a, b) => a.time - b.time);
+  models.forEach((r, i) => { r.rank = i + 1; });
+  const total = Math.max(...runners.map((r) => r.time));
+
+  for (const r of runners) {
+    r.row = el("div", { className: "lane" + (r.ref ? " ref" : "") });
+    r.result = el("div", { className: "result" });
+    r.row.append(
+      el("div", { className: "lane-name" }, r.name, ...(r.sub ? [el("small", {}, r.sub)] : [])),
+      el("div", { className: "track" }, el("div", { className: "fill" }), el("div", { className: "runner" })),
+      r.result,
+    );
+    lanes.append(r.row);
+  }
+
+  let raf = 0, t0 = 0;
+  const reset = () => {
+    cancelAnimationFrame(raf);
+    for (const r of runners) {
+      r.done = false;
+      r.row.classList.remove("done", "late");
+      r.row.style.setProperty("--p", "0");
+      r.result.replaceChildren();
+    }
+    clock.textContent = secs(0);
+    $("race-live").textContent = "";
+  };
+  const finish = (r) => {
+    r.done = true;
+    r.row.classList.add("done");
+    r.row.style.setProperty("--p", "1");
+    const tag = r.ref ? "real time" : r.rtf > 1 ? `${ordinal(r.rank)} · slower than real time` : ordinal(r.rank);
+    r.result.replaceChildren(el("b", {}, `${secs(r.time)} s`), el("small", {}, tag));
+    if (r.ref) {  // whoever is still running now is slower than real time
+      for (const x of models) if (!x.done) x.row.classList.add("late");
+    } else if (window.Orb) {
+      window.Orb.pulse(r.rank === 1 ? 0.9 : 0.55);
+    }
+  };
+  const end = () => {
+    go.textContent = "Run again";
+    $("race-live").textContent = "Finished. " + models.map((r) => `${r.name} ${secs(r.time)} seconds`).join(", ")
+      + `. Real time is ${RACE_SECONDS} seconds.`;
+  };
+  const tick = (now) => {
+    const t = (now - t0) / 1000;
+    clock.textContent = secs(Math.min(t, total));
+    // finish in time order, so two runners done in the same frame keep their ranks
+    for (const r of [...runners].sort((a, b) => a.time - b.time)) {
+      if (r.done) continue;
+      const p = Math.min(1, t / r.time);
+      r.row.style.setProperty("--p", String(p));
+      if (p >= 1) finish(r);
+    }
+    if (t < total) raf = requestAnimationFrame(tick);
+    else end();
+  };
+
+  go.addEventListener("click", () => {
+    reset();
+    if (reduce) {  // no motion: show the finished race at once
+      for (const r of [...runners].sort((a, b) => a.time - b.time)) finish(r);
+      clock.textContent = secs(total);
+      return end();
+    }
+    go.textContent = "Restart";
+    t0 = performance.now();
+    raf = requestAnimationFrame(tick);
+  });
+  reset();
+
+  const slow = models.filter((r) => r.rtf > 1).map((r) => r.name);
+  $("race-note").textContent = `Lane time is the median real-time factor (RTF) per sentence on an NVIDIA T4 at batch size 1, `
+    + `after five warm-ups, times ${RACE_SECONDS} s of speech; the race replays those measured speeds in real time. `
+    + `${slow.length} models are slower than real time (RTF above 1): ${slow.join(", ")}.`;
+}
+
+// ------------------------------------------------------------ folded extras
 
 function listenSection(data) {
   const groups = [
@@ -225,13 +377,42 @@ function resultsSection(data) {
   }
 }
 
+// ------------------------------------------------- rail: current step
+
+let observer = null;
+function observeSteps() {
+  if (observer) observer.disconnect();
+  const links = new Map([...document.querySelectorAll("#steps-nav a")].map((a) => [a.getAttribute("href").slice(1), a]));
+  observer = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      for (const a of links.values()) a.removeAttribute("aria-current");
+      const a = links.get(e.target.id);
+      if (!a) continue;
+      a.setAttribute("aria-current", "step");
+      // on narrow screens the list is one scrolling row: bring the current step into it
+      const nav = a.closest(".steps-nav");
+      if (nav.scrollWidth > nav.clientWidth) {
+        nav.scrollBy({ left: a.getBoundingClientRect().left - nav.getBoundingClientRect().left - 8, behavior: "smooth" });
+      }
+    }
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  for (const s of document.querySelectorAll(".step:not([hidden])")) observer.observe(s);
+}
+
 fetch("data.json")
   .then((r) => r.json())
   .then((data) => {
-    $("lede").textContent = `Every model ran on the same NVIDIA T4 with the same sentences, text normalizer and scoring: ${data.n_takes.toLocaleString("en-US")} clips, scored for pronunciation, predicted naturalness, speed and size. Play any of them below.`;
-    normSection(data);
+    $("lede").textContent = `Eight open-source Turkish text-to-speech models ran on the same NVIDIA T4 with the same sentences, `
+      + `text normalizer and scoring: ${data.n_takes.toLocaleString("en-US")} clips. Three short steps show the main finding.`;
+    const pairs = rawNormPairs(data);
+    step1(data, pairs);
+    step2(data, pairs);
+    race(data);
+    step4(data);
     listenSection(data);
     resultsSection(data);
+    observeSteps();
   })
   .catch(() => {
     $("lede").textContent = "The sample data could not be loaded. Open this page through a web server (for example GitHub Pages), not as a local file.";

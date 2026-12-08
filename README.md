@@ -1,12 +1,15 @@
-# Turkish TTS benchmark: listening page
+# Turkish TTS benchmark: guided listening page
 
 Live page: https://tamerkanak.github.io/tr-tts-benchmark/
 
-Eight open-source Turkish text-to-speech models (EMA Lightning, Supertonic 3, OmniVoice, ZONOS3-Mini, Chatterbox Multilingual, VoxCPM2, Antalia-1, FreyaTTS-small) were run under one protocol on an NVIDIA T4. The page lets you listen to the scored takes and see the results:
+Eight open-source Turkish text-to-speech models (EMA Lightning, Supertonic 3, OmniVoice, ZONOS3-Mini, Chatterbox Multilingual, VoxCPM2, Antalia-1, FreyaTTS-small) were run under one protocol on an NVIDIA T4. The page walks through the main findings in four steps:
 
-- **Normalizer effect:** stress-test sentences given as raw written text and as normalized text, for every model.
-- **Listen and compare:** 14 sentences × 8 models, with WER, UTMOS and Whisper-large-v3's transcript of each clip.
-- **Results:** the main table and figures.
+1. **One sentence, two inputs:** the same model reads a stress-test sentence from raw written text and from normalized text.
+2. **Eight models, same sentence:** every model on both inputs, with WER and what Whisper-large-v3 heard.
+3. **Speed race:** every model produces five seconds of speech at its measured T4 speed (median real-time factor), replayed in real time against a real-time reference lane.
+4. **What the numbers say:** the headline numbers and the Pareto front, with the full results table, all figures, 14 sentences × 8 models and the method folded below.
+
+An orb in the side rail reacts to whatever is playing and to each finish in the race.
 
 WER is computed after Turkish text normalization with normalizer-tr 0.8.2 (Turkish İ/ı casing, apostrophe suffixes joined, numbers spelled out) on both the reference and the transcript.
 
